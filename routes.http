@@ -1,0 +1,32 @@
+POST http://localhost:3000/gestao
+Content-Type: application/json
+
+{
+       "name": "Victor BK",
+        "dateOffBirth": "2007-11-21",
+        "sex": "H",
+        "weight": 71.5,
+        "height": 1.78,
+        "nationality": "Americano"
+}
+
+###
+
+GET http://localhost:3000/gestao
+
+###
+
+PUT http://localhost:3000/gestao/2
+Content-Type: application/json
+
+{
+        "name":"Eden Carlos",
+        "dateOffBirth": "2003-05-18",
+        "sex": "H",
+        "weight": 76,
+        "height": 1.82,
+        "nationality": "Brasileiro"
+}
+
+###
+DELETE http://localhost:3000/gestao/3
