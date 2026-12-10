@@ -1,13 +1,26 @@
-POST http://localhost:3000/gestao
+POST http://localhost:3000/cliente
+Authorization: Bearer 0c1035060cae699cdc310372b5de78fd83e78e629a540f3c22e066d77ca06c52
 Content-Type: application/json
 
 {
-       "name": "Victor BK",
-        "dateOffBirth": "2007-11-21",
-        "sex": "H",
-        "weight": 71.5,
-        "height": 1.78,
-        "nationality": "Americano"
+    "name": "Victor BK",
+    "email": "vitor@email.com",
+    "password": "senha123",
+    "dateOffBirth": "2007-11-21",
+    "sex": "H",
+    "weight": 71.5,
+    "height": 1.78,
+    "nationality": "Americano"
+}
+
+###
+
+POST http://localhost:3000/cliente/logar
+Content-Type: application/json
+
+{
+    "email": "victor@email.com",
+    "senha": "senha123"
 }
 
 ###
@@ -30,3 +43,29 @@ Content-Type: application/json
 
 ###
 DELETE http://localhost:3000/gestao/3
+
+
+//admin
+###
+POST http://localhost:3000/admin
+Content-Type: application/json
+
+{
+        "nome" : "Administrador",
+        "email" : "administrador123@gmail.com.br",
+        "senha" : "adm123"
+}
+
+###
+
+GET http://localhost:3000/admin
+
+
+###
+POST http://localhost:3000/admin/logar
+Content-Type: application/json
+
+{
+        "email" : "administrador123@gmail.com.br",
+        "senha" : "adm123"
+}

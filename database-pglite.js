@@ -3,36 +3,53 @@ import sql from "./conect.js";
 
 export class DatabasePGlite {
 
-    async create(client) {
+async create(client) {
 
-        const {
-            name,
-            dateOffBirth,
-            sex,
-            weight,
-            height,
-            nationality
-        } = client;
+    const {
+        name,
+        email,
+        password,
+        dateOffBirth,
+        sex,
+        weight,
+        height,
+        nationality
+    } = client;
 
-        await sql.sql`
-            INSERT INTO clientes (
-                clientes_nome,
-                clientes_nascimento,
-                clientes_sexo,
-                clientes_peso,
-                clientes_altura,
-                clientes_nacionalidade
-            )
-            VALUES (
-                ${name},
-                ${dateOffBirth},
-                ${sex},
-                ${weight},
-                ${height},
-                ${nationality}
-            );
-        `;
-    }
+    const result = await sql.sql`
+        INSERT INTO clientes (
+            clientes_nome,
+            clientes_email,
+            clientes_senha,
+            clientes_nascimento,
+            clientes_sexo,
+            clientes_peso,
+            clientes_altura,
+            clientes_nacionalidade
+        )
+        VALUES (
+            ${name},
+            ${email},
+            ${password},
+            ${dateOffBirth},
+            ${sex},
+            ${weight},
+            ${height},
+            ${nationality}
+        );
+    `;
+
+    return result.affectedRows > 0;
+}
+
+    async buscar(email) {
+       const result = await sql.sql`
+           SELECT * FROM clientes
+           WHERE clientes_email = ${email};
+       `;
+   
+       return result.rows[0] || null;
+   }
 
     async list(search) {
 
