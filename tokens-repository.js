@@ -38,4 +38,35 @@ async verificarToken(tokenHash) {
     return result.rows[0] || null;
 }  
 
+async obterToken(tokenId, id, tipo) {
+
+    const result = await sql.sql`
+        SELECT *
+        FROM tokens
+        WHERE token_id = ${tokenId}
+          AND tipo = ${tipo}
+          AND (
+              (tipo = 'cliente' AND cliente_id = ${id})
+              OR
+              (tipo = 'admin' AND admin_id = ${id})
+          )
+          AND revogado_em IS NULL
+          AND expira_em > CURRENT_TIMESTAMP
+        LIMIT 1
+    `;
+
+    return result[0] || null;
+}
+
+async obterTodosTokens() {
+
+    const result = await sql.sql`
+        SELECT *
+        FROM tokens
+        ORDER BY token_id ASC
+    `;
+
+    return result;
+}
+
 }

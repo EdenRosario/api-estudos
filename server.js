@@ -6,7 +6,6 @@ import crypto from 'node:crypto';
 import { DatabasePGlite } from './database-pglite.js';
 import { databaseAdmin } from './admin-repository.js';
 import { databaseTokens } from './tokens-repository.js';
-import { messages } from '@electric-sql/pglite';
 import { operacoesMiddleware } from "./middlewares.js"
 
 const PORT = process.env.PORT || 3000
@@ -347,5 +346,126 @@ app.post('/admin/logar', async (req, res) => {
     }
 
 });
+
+
+//tokens
+
+app.post('/tokens', async (req, res) => {
+
+    try {
+
+        const { tokenId, id, tipo } = req.body;
+
+        if (!tokenId || !id || !tipo) {
+            return res.status(400).json({
+                message: "body incompleto"
+            });
+        }
+
+        if (!['cliente', 'admin'].includes(tipo)) {
+            return res.status(400).json({
+                message: "Tipo de usuário inválido"
+            });
+        }
+
+        const token = await tokensRepository.obterToken(
+            tokenId,
+            id,
+            tipo
+        );
+
+        if (!token) {
+            return res.status(404).json({
+                message: "Token não encontrado ou inválido"
+            });
+        }
+
+        return res.status(200).json({
+            message: "Token encontrado com sucesso",
+            token
+        });
+
+    } catch (error) {
+
+        console.error(error);
+
+        return res.status(500).json({
+            error: "Erro interno no servidor"
+        });
+
+    }
+
+});
+
+app.get('/tokens', async (req, res) => {
+
+    try {
+
+        const tokens = await tokensRepository.obterTodosTokens();
+
+        if (!tokens || tokens.length === 0) {
+            return res.status(404).json({
+                message: "Nenhum token encontrado"
+            });
+        }
+
+        return res.status(200).json({
+            message: "Tokens encontrados com sucesso",
+            tokens
+        });
+
+    } catch (error) {
+
+        console.error(error);
+
+        return res.status(500).json({
+            error: "Erro interno no servidor"
+        });
+
+    }
+
+});
+
+
+
+app.post('/tokens/verificar', async (req, res) => {
+
+    try {
+
+        const { token } = req.body;
+
+        if (!token) {
+            return res.status(400).json({
+                message: "Token não informado"
+            });
+        }
+
+        const tokenHash = gerarHashToken(token);
+
+        const resultado = await tokensRepository.verificarToken(tokenHash);
+
+        if (!resultado) {
+            return res.status(401).json({
+                message: "Token inválido, expirado ou revogado"
+            });
+        }
+
+        return res.status(200).json({
+            message: "Token válido",
+            resultado
+        });
+
+    } catch (error) {
+
+        console.error("Erro ao verificar token:", error);
+
+        return res.status(500).json({
+            message: "Erro interno no servidor"
+        });
+
+    }
+
+});
+
 
 app.listen(PORT, () => { console.log("server rodando na porta " + PORT) })

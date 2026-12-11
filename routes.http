@@ -1,5 +1,5 @@
 POST http://localhost:3000/cliente
-Authorization: Bearer 0c1035060cae699cdc310372b5de78fd83e78e629a540f3c22e066d77ca06c52
+Authorization: 3f4bfe349068279f4bfe595a83e3980004c9936c2a8df94843eb51e3cba866ea
 Content-Type: application/json
 
 {
@@ -68,4 +68,15 @@ Content-Type: application/json
 {
         "email" : "administrador123@gmail.com.br",
         "senha" : "adm123"
+}
+
+###
+GET http://localhost:3000/tokens
+
+###
+POST http://localhost:3000/tokens/verificar
+Content-Type: application/json
+
+{
+    "token": "3f4bfe349068279f4bfe595a83e3980004c9936c2a8df94843eb51e3cba866ea"
 }

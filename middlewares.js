@@ -17,27 +17,37 @@ export class operacoesMiddleware {
 
         try {
 
-            const token = req.headers.authorization?.replace("Bearer", "").trim();
+            const authorization = req.headers.authorization;
 
-            if (!token) {
+            console.log("Token no middleware", authorization)
+            if (!authorization) {
                 return res.status(401).json({
                     message: "Você não está autenticado."
                 })
             }
 
-            const tokenHash = gerarHashToken(token);
+          
+
+            const tokenHash = gerarHashToken(authorization);
+
+            console.log("Hash gerado:", tokenHash);
 
             const tokenValido = await tokensRepository.verificarToken(tokenHash);
 
+            console.log("Resultado da validação:", tokenValido);
+            
             if (!tokenValido) {
                 return res.status(401).json({
                     message: "Token invalido ou expirado"
                 })
             }
+
             req.usuario = tokenValido;
 
+            console.log("Usuário autenticado:", req.usuario);
+
             next();
-            
+
         } catch (error) {
             console.error("Erro ao validadr o token", error)
             return res.status(500).json({
